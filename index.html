@@ -1,163 +1,358 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>🎬 Movie Tier List</title>
+  <meta charset="UTF-8" />
+  <title>🎬 TaL TierList Maker</title>
+  <meta name="description" content="צור Tier List אישי לסרטים וסדרות! הקלד שם, גרור/לחץ לדירוג, שמור כתמונה — פשוט, יפה, חינמי.">
+  <meta name="keywords" content="movie tier list, rate movies, film ranking, SSS tier, סרטים, דירוג סרטים, טירליסט, סרטי קולנוע, סדרות, TaL TierList Maker">
+  <meta name="author" content="טל">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <style>
+    /* Global Base Styles */
     body {
       margin: 0;
       background: #0a0a0a;
       color: white;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      padding: 10px;
+      font-size: 16px; /* Base font size */
     }
-    
+
+    /* Header */
     header {
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 10px;
+      padding: 25px 10px;
       background: rgba(10,10,10,0.9);
+      backdrop-filter: blur(4px);
       position: relative;
     }
-    
     h1 {
       margin: 0;
-      font-size: 1.8rem;
+      font-size: 2.3rem; /* Larger font for desktop */
+      letter-spacing: 1.5px;
       text-shadow: 0 0 10px rgba(255,255,255,0.2);
     }
-    
+
+    /* Made by TaL.S */
     .made-by {
       position: absolute;
-      top: 10px;
-      right: 15px;
-      font-size: 16px;
+      top: 15px;
+      right: 20px;
+      font-size: 18px;
+      font-weight: 700;
       background: linear-gradient(135deg, #ffdd55, #ffaa00);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       text-shadow: 0 0 10px rgba(255,221,85,0.6);
-      padding: 4px 10px;
+      letter-spacing: 1.2px;
+      padding: 6px 14px;
       border-radius: 12px;
+      backdrop-filter: blur(4px);
       border: 1px solid rgba(255,215,0,0.4);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      z-index: 10;
+      white-space: nowrap; /* Prevent breaking line */
     }
-    
+    .made-by:hover {
+      transform: scale(1.05);
+      text-shadow: 0 0 15px rgba(255,221,85,0.9);
+    }
+
+    /* Share Button */
     .share-btn {
       position: absolute;
-      top: 10px;
-      left: 15px;
+      top: 15px;
+      left: 20px;
       background: rgba(40,40,60,0.7);
       color: #aaa;
+      border: 1px solid rgba(100,100,150,0.4);
       border-radius: 20px;
-      padding: 4px 8px;
-      font-size: 12px;
+      padding: 6px 12px;
+      font-size: 14px;
+      cursor: pointer;
+      backdrop-filter: blur(2px);
+      transition: all 0.2s;
+      z-index: 10;
+      white-space: nowrap; /* Prevent breaking line */
     }
-    
+    .share-btn:hover {
+      background: rgba(50,50,80,0.9);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Settings Button */
     .settings-btn {
       position: absolute;
-      bottom: 10px;
-      right: 15px;
+      bottom: 15px;
+      right: 20px;
       background: rgba(60,40,60,0.7);
       color: #aaa;
+      border: 1px solid rgba(100,100,150,0.4);
       border-radius: 20px;
-      padding: 4px 8px;
-      font-size: 12px;
+      padding: 6px 12px;
+      font-size: 14px;
+      cursor: pointer;
+      backdrop-filter: blur(2px);
+      transition: all 0.2s;
+      z-index: 10;
+      white-space: nowrap; /* Prevent breaking line */
     }
-    
+    .settings-btn:hover {
+      background: rgba(80,50,80,0.9);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Tier List Container */
     .tier-list {
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 20px;
+      padding: 25px 15px;
     }
-    
+
+    /* Individual Tier Row */
     .tier {
-      min-height: 100px;
-      border-radius: 12px;
-      padding: 12px;
+      min-height: 130px;
+      border-radius: 14px;
+      padding: 20px;
       display: flex;
       align-items: flex-start;
       flex-wrap: wrap;
+      gap: 15px;
+      backdrop-filter: blur(3px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .tier:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+    
+    .tier-content-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      flex-grow: 1;
+    }
+
+    /* Drag & Drop Visuals */
+    .drag-over {
+      border: 2px dashed rgba(255, 255, 255, 0.7) !important;
+      background: rgba(255, 255, 255, 0.05) !important;
+    }
+
+    /* Tier Label Area */
+    .tier-label-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 5px;
+      min-width: 110px;
+      z-index: 2;
+    }
+    .tier-label-wrapper {
+      display: flex;
+      align-items: center;
       gap: 10px;
-      background: rgba(30,30,30,0.6);
-      border: 1px solid rgba(100,100,100,0.3);
     }
-    
-    .tier-label {
-      font-weight: bold;
+    .tier-icon {
       font-size: 20px;
-      min-width: 80px;
-      text-align: right;
-      margin-right: 10px;
+      opacity: 0.8;
     }
-    
+    .tier-label {
+      font-weight: 900;
+      font-size: 28px;
+      color: #fff;
+      text-shadow: 0 0 8px rgba(0,0,0,0.8);
+      letter-spacing: 1px;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .tier-label input { /* Edit input for tier labels */
+        background: rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.3);
+        border-radius: 5px;
+        color: white;
+        font-size: 20px;
+        font-weight: 900;
+        width: 100px;
+        padding: 5px;
+        text-align: right;
+    }
+    .tier-subtitle {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.7;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Tier Colors */
+    .tier.SSS { background: linear-gradient(135deg, rgba(255,30,30,0.15), transparent); border: 2px solid rgba(255,215,0,0.3); }
+    .tier.SS  { background: linear-gradient(135deg, rgba(255,140,0,0.1), transparent); border: 2px solid rgba(255,180,0,0.2); }
+    .tier.S   { background: linear-gradient(135deg, rgba(255,220,0,0.08), transparent); border: 2px solid rgba(255,220,0,0.2); }
+    .tier.Ap  { background: linear-gradient(135deg, rgba(100,255,100,0.07), transparent); border: 2px solid rgba(100,255,100,0.2); }
+    .tier.B   { background: linear-gradient(135deg, rgba(150,200,255,0.06), transparent); border: 2px solid rgba(150,200,255,0.2); }
+    .tier.C   { background: linear-gradient(135deg, rgba(180,80,180,0.1), transparent); border: 2px solid rgba(200,50,50,0.3); position: relative; }
+    .tier.C::after { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 40%; background: rgba(200,50,50,0.1); z-index: 1; pointer-events: none; }
+
+    /* Poster Styles */
     .poster {
-      width: 100px;
+      width: 120px; /* Base poster width */
       height: auto;
+      margin: 0;
       cursor: grab;
-      border-radius: 8px;
+      border-radius: 10px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      transition: transform 0.2s ease;
+      z-index: 2;
     }
-    
     .poster[draggable="false"] {
-      cursor: pointer;
+        cursor: pointer; /* Change cursor for click-to-move */
     }
-    
+    .poster:hover {
+      transform: scale(1.04);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    }
     .poster.dragging {
-      opacity: 0.5;
+        opacity: 0.5;
     }
-    
+
+    /* Unranked Area */
     #unranked-area {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      padding: 15px;
-      gap: 10px;
-      border-top: 2px solid rgba(80,80,80,0.5);
+      padding: 25px 15px;
+      gap: 15px;
+      border-top: 3px solid rgba(80,80,80,0.5);
       background: rgba(20,20,20,0.6);
-      border-radius: 12px;
-      margin-top: 15px;
+      border-radius: 14px;
+      margin-top: 25px;
+      backdrop-filter: blur(5px);
     }
-    
     #unranked-label {
       text-align: center;
-      font-size: 20px;
+      font-size: 24px;
       font-weight: bold;
-      padding: 8px;
+      padding: 12px;
       color: #cccccc;
+      text-shadow: 0 0 6px rgba(0,0,0,0.8);
       width: 100%;
       background: rgba(30,30,30,0.7);
-      border-radius: 8px;
+      border-radius: 10px;
+      backdrop-filter: blur(3px);
     }
-    
+
+    /* Input Fields & Buttons */
     #movieInput {
       display: block;
-      margin: 15px auto;
-      padding: 10px 15px;
-      width: 85%;
-      max-width: 350px;
+      margin: 20px auto;
+      padding: 14px 20px;
+      width: 80%;
+      max-width: 400px;
       background: rgba(30,30,30,0.8);
       color: white;
       border: 2px solid rgba(100,100,100,0.5);
-      border-radius: 10px;
-      font-size: 14px;
+      border-radius: 12px;
+      font-size: 16px;
       text-align: center;
+      outline: none;
+      backdrop-filter: blur(3px);
+      transition: all 0.2s;
     }
-    
-    input[type="file"],
-    .download-btn,
-    .reset-btn,
-    .save-btn {
+    #movieInput:focus {
+      border-color: rgba(200,200,200,0.8);
+      background: rgba(40,40,40,0.9);
+      transform: translateY(-2px);
+    }
+    input[type="file"], .download-btn, .reset-btn, .save-btn {
       display: block;
-      margin: 10px auto;
-      padding: 8px 16px;
+      margin: 15px auto;
+      padding: 12px 24px;
       background: rgba(40,40,40,0.8);
       color: white;
       border: 2px solid rgba(100,100,100,0.5);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 0.8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      backdrop-filter: blur(3px);
+      transition: all 0.2s ease;
+    }
+    .download-btn { background: rgba(60,60,80,0.7); border-color: rgba(100,100,150,0.4); }
+    .download-btn:hover { background: rgba(70,70,100,0.9); }
+    .reset-btn { background: rgba(80,40,40,0.7); border-color: rgba(150,80,80,0.4); }
+    .reset-btn:hover { background: rgba(100,50,50,0.9); }
+    .save-btn { background: rgba(40,60,40,0.7); border-color: rgba(100,150,100,0.4); }
+    .save-btn:hover { background: rgba(50,80,50,0.9); }
+    
+    /* Saved Lists Section */
+    .saved-lists {
+      margin: 30px auto;
+      padding: 20px;
+      max-width: 600px;
+      background: rgba(30,30,30,0.6);
+      border-radius: 14px;
+      backdrop-filter: blur(5px);
+    }
+    #savedListContainer {
+      margin: 15px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .saved-item {
+      background: rgba(50,50,50,0.8);
+      padding: 8px 12px;
       border-radius: 8px;
       cursor: pointer;
       font-size: 14px;
-      font-weight: bold;
+      transition: background 0.2s;
+      position: relative;
     }
-    
+    .saved-item:hover { background: rgba(70,70,70,0.9); }
+    .saved-item .delete-list-btn {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #ff0000;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        font-size: 12px;
+        line-height: 1;
+        cursor: pointer;
+        display: none;
+    }
+    .saved-item:hover .delete-list-btn { display: block; }
+    #saveNameInput {
+      display: block;
+      width: 80%;
+      max-width: 300px;
+      margin: 10px auto;
+      padding: 10px;
+      background: rgba(40,40,40,0.8);
+      color: white;
+      border: 1px solid rgba(100,100,100,0.5);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    /* Modals (settings, move-to-tier) */
     .modal-overlay {
       position: fixed;
       top: 0;
@@ -173,513 +368,210 @@
       visibility: hidden;
       transition: opacity 0.3s ease;
     }
-    
-    .modal-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
-    
+    .modal-overlay.active { opacity: 1; visibility: visible; }
     .modal-content {
       background: #1a1a1a;
-      padding: 20px;
-      border-radius: 12px;
+      padding: 30px;
+      border-radius: 15px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.5);
       width: 90%;
-      max-width: 400px;
+      max-width: 500px;
       color: white;
       text-align: center;
       position: relative;
     }
-    
+    .modal-content h3 { margin-top: 0; font-size: 24px; color: #ffdd55; }
+    .modal-content p { font-size: 16px; line-height: 1.6; opacity: 0.9; margin-bottom: 20px; }
     .modal-close-btn {
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 15px;
+      right: 15px;
       background: none;
       border: none;
-      font-size: 20px;
+      font-size: 24px;
       color: #ccc;
       cursor: pointer;
     }
-    
+    .modal-close-btn:hover { color: white; }
+
+    /* Tier choice buttons in move modal */
     #tierChoiceButtons button {
       background: rgba(50,50,50,0.8);
       color: white;
       border: 1px solid rgba(100,100,100,0.5);
-      border-radius: 6px;
-      padding: 8px 12px;
+      border-radius: 8px;
+      padding: 10px 15px;
       margin: 5px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: bold;
+      transition: background 0.2s;
     }
-    
+    #tierChoiceButtons button:hover { background: rgba(70,70,70,0.9); }
+
+    /* Settings Toggle */
     .setting-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      padding: 8px;
-      background: rgba(40,40,40,0.8);
-      border-radius: 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        padding: 10px;
+        background: rgba(40,40,40,0.8);
+        border-radius: 8px;
     }
-    
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 38px;
-      height: 20px;
-    }
-    
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-    
+    .setting-item label { font-size: 16px; font-weight: bold; }
+    .switch { position: relative; display: inline-block; width: 45px; height: 25px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
     .slider {
-      position: absolute;
-      cursor: pointer;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-color: #555;
-      transition: .4s;
-      border-radius: 25px;
+        position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+        background-color: #555; transition: .4s; border-radius: 25px;
     }
-    
     .slider:before {
-      position: absolute;
-      content: "";
-      height: 14px;
-      width: 14px;
-      left: 3px;
-      bottom: 3px;
-      background-color: white;
-      transition: .4s;
-      border-radius: 50%;
+        position: absolute; content: ""; height: 17px; width: 17px; left: 4px; bottom: 4px;
+        background-color: white; transition: .4s; border-radius: 50%;
     }
-    
-    input:checked + .slider {
-      background-color: #2196F3;
+    input:checked + .slider { background-color: #2196F3; }
+    input:checked + .slider:before { transform: translateX(20px); }
+
+    /* Tier Edit Area */
+    .tier-edit-area {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 20px;
+        border-top: 1px solid rgba(255,255,255,0.2);
+        padding-top: 15px;
     }
-    
-    input:checked + .slider:before {
-      transform: translateX(18px);
+    .tier-edit-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px;
     }
-    
+    .tier-edit-item label { flex-basis: 30%; text-align: left; }
+    .tier-edit-item input {
+        background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); border-radius: 5px;
+        color: white; font-size: 14px; padding: 5px; width: calc(65% / 3); text-align: center; flex-grow: 1;
+    }
+    .api-key-input {
+        background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); border-radius: 5px;
+        color: white; padding: 8px; width: 90%; max-width: 300px; margin: 10px auto; display: block;
+    }
+
+    /* Media Queries for Mobile */
     @media (max-width: 768px) {
-      .tier {
-        min-height: 80px;
-        padding: 8px;
-        gap: 8px;
-      }
-      .tier-label {
-        min-width: 60px;
-        font-size: 18px;
-      }
-      .poster {
-        width: 80px;
-      }
-      #unranked-label {
-        font-size: 18px;
-      }
-      #movieInput {
-        width: 90%;
-      }
+        body { font-size: 14px; } /* Smaller base font for mobile */
+
+        header {
+            flex-direction: column; /* Stack items vertically */
+            padding: 15px 10px;
+            gap: 10px;
+        }
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            order: 2; /* Position title in the middle */
+            text-align: center;
+        }
+        .made-by {
+            font-size: 16px;
+            padding: 4px 10px;
+            margin-top: 5px;
+            position: relative; /* Not absolute on mobile, part of flow */
+            order: 3;
+            right: auto; left: auto; top: auto; /* Reset absolute positions */
+        }
+        .share-btn {
+            font-size: 13px;
+            padding: 5px 10px;
+            margin-top: 5px;
+            position: relative; /* Not absolute on mobile */
+            order: 1;
+            right: auto; left: auto; top: auto; /* Reset absolute positions */
+        }
+        .settings-btn {
+            font-size: 13px;
+            padding: 5px 10px;
+            margin-top: 5px;
+            position: relative; /* Not absolute on mobile */
+            order: 4;
+            right: auto; left: auto; top: auto; /* Reset absolute positions */
+            margin-bottom: 0;
+        }
+
+        .tier-list { padding: 15px 10px; gap: 15px; }
+        .tier { min-height: 100px; padding: 15px; gap: 10px; }
+        .tier-label-container { min-width: 80px; }
+        .tier-label { font-size: 24px; }
+        .tier-subtitle { font-size: 10px; }
+        .poster { width: 100px; cursor: pointer; } /* Smaller posters, always click-to-move */
+        #unranked-area { padding: 15px 10px; gap: 10px; margin-top: 15px; }
+        #unranked-label { font-size: 20px; padding: 10px; }
+
+        /* Inputs & Buttons on Mobile */
+        #movieInput, #saveNameInput, .api-key-input {
+            width: 90%; max-width: none; font-size: 14px;
+        }
+        input[type="file"], .download-btn, .reset-btn, .save-btn {
+            width: 90%; max-width: none; padding: 10px 15px; font-size: 14px;
+        }
+        .saved-lists { max-width: none; padding: 15px; margin: 20px auto; }
+        .saved-item { font-size: 12px; padding: 6px 10px; }
+        .tier-edit-item label, .tier-edit-item input {
+            flex-basis: 100%; /* Stack edit inputs vertically */
+            text-align: center;
+        }
     }
   </style>
 </head>
 <body>
   <header>
-    <button id="shareBtn" class="share-btn">📤 Share</button>
-    <h1>🎬 Movie Tier List</h1>
+    <button id="shareBtn" class="share-btn" title="Share this page">📤 Share</button>
+    <h1>🎬 My Movie Tier List</h1>
     <span class="made-by">Made by <strong>TaL.S</strong></span>
-    <button id="settingsBtn" class="settings-btn">⚙️ Settings</button>
+    <button id="settingsBtn" class="settings-btn" title="Settings">⚙️ Settings</button>
   </header>
 
   <div class="tier-list">
     <div class="tier SSS" data-tier="SSS">
-      <div class="tier-label">SSS</div>
-      <div class="tier-content"></div>
+      <div class="tier-label-container"><div class="tier-label-wrapper"><span class="tier-icon">🏆</span><div class="tier-label" id="tierLabel-SSS">SSS</div></div><div class="tier-subtitle">TOP!</div></div>
+      <div class="tier-content-area"></div>
     </div>
     <div class="tier SS" data-tier="SS">
-      <div class="tier-label">SS</div>
-      <div class="tier-content"></div>
+      <div class="tier-label-container"><div class="tier-label-wrapper"><span class="tier-icon">⭐</span><div class="tier-label" id="tierLabel-SS">SS</div></div><div class="tier-subtitle">Excellent</div></div>
+      <div class="tier-content-area"></div>
     </div>
     <div class="tier S" data-tier="S">
-      <div class="tier-label">S</div>
-      <div class="tier-content"></div>
+      <div class="tier-label-container"><div class="tier-label-wrapper"><span class="tier-icon">👍</span><div class="tier-label" id="tierLabel-S">S</div></div><div class="tier-subtitle">Great</div></div>
+      <div class="tier-content-area"></div>
     </div>
     <div class="tier Ap" data-tier="A+">
-      <div class="tier-label">A+</div>
-      <div class="tier-content"></div>
+      <div class="tier-label-container"><div class="tier-label-wrapper"><span class="tier-icon">✅</span><div class="tier-label" id="tierLabel-A+">A+</div></div><div class="tier-subtitle">Good</div></div>
+      <div class="tier-content-area"></div>
     </div>
     <div class="tier B" data-tier="B">
-      <div class="tier-label">B</div>
-      <div class="tier-content"></div>
+      <div class="tier-label-container"><div class="tier-label-wrapper"><span class="tier-icon">😐</span><div class="tier-label" id="tierLabel-B">B</div></div><div class="tier-subtitle">Okay</div></div>
+      <div class="tier-content-area"></div>
     </div>
     <div class="tier C" data-tier="C">
-      <div class="tier-label">C</div>
-      <div class="tier-content"></div>
+      <div class="tier-label-container"><div class="tier-label-wrapper"><span class="tier-icon">🗑️</span><div class="tier-label" id="tierLabel-C">C</div></div><div class="tier-subtitle">Trash Zone</div></div>
+      <div class="tier-content-area"></div>
     </div>
   </div>
 
   <div id="unranked-label">🎬 Movies & Series</div>
   <div id="unranked-area"></div>
 
-  <input type="text" id="movieInput" placeholder="🎬 Enter movie name and press Enter">
+  <input type="text" id="movieInput" placeholder="🎬 Enter movie or series name and press Enter">
   <input type="file" id="fileInput" multiple accept="image/*">
 
   <button id="downloadBtn" class="download-btn">💾 Save as Image</button>
   <button id="resetBtn" class="reset-btn">🔄 Reset All</button>
-  <button id="saveListBtn" class="save-btn">💾 Save Current List</button>
+  <!-- Removed TMDB dependent buttons for now -->
 
-  <!-- Modal for moving poster (mobile) -->
-  <div id="moveToTierModal" class="modal-overlay">
-    <div class="modal-content">
-      <button class="modal-close-btn" onclick="hideMoveToTierModal()">✖️</button>
-      <h3>Move Movie To:</h3>
-      <div id="tierChoiceButtons"></div>
-    </div>
-  </div>
-
-  <!-- Modal for Settings -->
-  <div id="settingsModal" class="modal-overlay">
-    <div class="modal-content">
-      <button class="modal-close-btn" onclick="hideSettingsModal()">✖️</button>
-      <h3>⚙️ Settings</h3>
-      <div class="setting-item">
-        <label for="dragAndDropToggle">Enable Drag & Drop (Desktop only):</label>
-        <label class="switch">
-          <input type="checkbox" id="dragAndDropToggle" checked>
-          <span class="slider round"></span>
-        </label>
-      </div>
-      <div class="setting-item">
-        <label for="resetSettingsBtn" style="cursor: pointer; color: #ff3333;" onclick="resetSettings()">Reset All Settings</label>
-      </div>
-      <p style="text-align: left; margin-top: 20px;">
-        <strong>On Desktop:</strong><br>
-        1. Search movies using the text field and press Enter.<br>
-        2. Drag & Drop posters between Tiers.<br>
-        3. Upload your own images using "Choose Files".<br>
-        <br>
-        <strong>On Mobile:</strong><br>
-        1. Tap on a poster to move it to a different Tier.<br>
-        2. All other functions work the same.<br>
-        <br>
-        Made with ❤️ by TaL.S
-      </p>
-    </div>
-  </div>
-
-  <script>
-    const OMDB_API_KEY = "ee77ebb9";
-    const OMDB_URL = `https://www.omdbapi.com/?apikey=${OMDB_API_KEY}&t=`;
-    
-    // Initialize variables
-    let currentClickedPoster = null;
-    let isMobile = false;
-    
-    // Update mobile status on window resize
-    window.addEventListener('resize', () => {
-      isMobile = window.innerWidth <= 768;
-    });
-    
-    // Initialize mobile status on load
-    isMobile = window.innerWidth <= 768;
-    
-    // Get tier elements
-    const tiers = document.querySelectorAll('.tier');
-    const unrankedArea = document.getElementById('unranked-area');
-    
-    // Function to update tier choice buttons in modal
-    function updateTierChoiceButtons() {
-      const tierChoiceButtonsContainer = document.getElementById('tierChoiceButtons');
-      tierChoiceButtonsContainer.innerHTML = '';
-      
-      tiers.forEach(tier => {
-        const button = document.createElement('button');
-        button.textContent = tier.querySelector('.tier-label').textContent;
-        button.addEventListener('click', () => {
-          if (currentClickedPoster) {
-            const targetContent = tier.querySelector('.tier-content');
-            targetContent.appendChild(currentClickedPoster);
-            hideMoveToTierModal();
-          }
-        });
-        tierChoiceButtonsContainer.appendChild(button);
-      });
-    }
-    
-    // Search movie function
-    function searchMovie() {
-      const movieName = document.getElementById('movieInput').value.trim();
-      if (!movieName) return;
-      
-      fetch(`${OMDB_URL}${encodeURIComponent(movieName)}`)
-        .then(response => response.json())
-        .then(data => {
-          if (data.Response === "False") {
-            alert("Movie not found. Try another name.");
-            return;
-          }
-          
-          if (!data.Poster || data.Poster === "N/A") {
-            alert("No poster available for this movie.");
-            return;
-          }
-          
-          const img = document.createElement('img');
-          img.src = data.Poster;
-          img.alt = data.Title;
-          img.title = `${data.Title} (${data.Year})`;
-          img.classList.add('poster');
-          img.draggable = !isMobile && document.getElementById('dragAndDropToggle').checked;
-          img.dataset.movieTitle = data.Title;
-          
-          img.addEventListener('dragstart', dragStart);
-          img.addEventListener('dragend', dragEnd);
-          img.addEventListener('click', handlePosterClick);
-          
-          unrankedArea.appendChild(img);
-          document.getElementById('movieInput').value = '';
-        })
-        .catch(error => {
-          console.error('Error:', error);
-          alert("Error fetching movie data. Check your internet connection.");
-        });
-    }
-    
-    // Drag and drop functions
-    function dragStart(e) {
-      if (e.target.draggable) {
-        e.dataTransfer.setData('text/plain', e.target.src);
-        e.target.classList.add('dragging');
-      }
-    }
-    
-    function dragEnd(e) {
-      e.target.classList.remove('dragging');
-    }
-    
-    // Click handler for mobile
-    function handlePosterClick(e) {
-      if (isMobile || !document.getElementById('dragAndDropToggle').checked) {
-        currentClickedPoster = e.currentTarget;
-        showMoveToTierModal();
-      }
-    }
-    
-    // Move to tier modal functions
-    function showMoveToTierModal() {
-      document.getElementById('moveToTierModal').classList.add('active');
-      updateTierChoiceButtons();
-    }
-    
-    function hideMoveToTierModal() {
-      document.getElementById('moveToTierModal').classList.remove('active');
-      currentClickedPoster = null;
-    }
-    
-    // Settings modal functions
-    function showSettingsModal() {
-      document.getElementById('settingsModal').classList.add('active');
-    }
-    
-    function hideSettingsModal() {
-      document.getElementById('settingsModal').classList.remove('active');
-    }
-    
-    // Reset all settings
-    function resetSettings() {
-      if (confirm("Are you sure you want to reset all settings?")) {
-        localStorage.removeItem('dragAndDropToggle');
-        document.getElementById('dragAndDropToggle').checked = true;
-        hideSettingsModal();
-        alert("Settings reset to default!");
-      }
-    }
-    
-    // Save current list to localStorage
-    function saveCurrentList() {
-      const name = prompt("Enter a name for your list:");
-      if (!name) return;
-      
-      const listData = {};
-      
-      tiers.forEach(tier => {
-        const tierId = tier.dataset.tier;
-        const content = tier.querySelector('.tier-content');
-        listData[tierId] = Array.from(content.children).map(img => ({
-          src: img.src,
-          title: img.title || img.alt
-        }));
-      });
-      
-      listData['unranked'] = Array.from(unrankedArea.children).map(img => ({
-        src: img.src,
-        title: img.title || img.alt
-      }));
-      
-      localStorage.setItem(`tierList-${name}`, JSON.stringify(listData));
-      alert(`List saved as "${name}"!`);
-    }
-    
-    // Load saved list from localStorage
-    function loadSavedList() {
-      const name = prompt("Enter the name of the list to load:");
-      if (!name) return;
-      
-      const listData = localStorage.getItem(`tierList-${name}`);
-      if (!listData) {
-        alert("List not found!");
-        return;
-      }
-      
-      // Clear everything
-      tiers.forEach(tier => {
-        const content = tier.querySelector('.tier-content');
-        content.innerHTML = '';
-      });
-      unrankedArea.innerHTML = '';
-      
-      const data = JSON.parse(listData);
-      
-      // Load tiers
-      Object.keys(data).forEach(tierId => {
-        if (tierId === 'unranked') {
-          data[tierId].forEach(poster => {
-            const img = document.createElement('img');
-            img.src = poster.src;
-            img.alt = poster.title;
-            img.title = poster.title;
-            img.classList.add('poster');
-            img.draggable = !isMobile && document.getElementById('dragAndDropToggle').checked;
-            img.dataset.movieTitle = poster.title;
-            img.addEventListener('dragstart', dragStart);
-            img.addEventListener('dragend', dragEnd);
-            img.addEventListener('click', handlePosterClick);
-            unrankedArea.appendChild(img);
-          });
-        } else {
-          const tier = document.querySelector(`.tier[data-tier="${tierId}"]`);
-          const content = tier.querySelector('.tier-content');
-          data[tierId].forEach(poster => {
-            const img = document.createElement('img');
-            img.src = poster.src;
-            img.alt = poster.title;
-            img.title = poster.title;
-            img.classList.add('poster');
-            img.draggable = !isMobile && document.getElementById('dragAndDropToggle').checked;
-            img.dataset.movieTitle = poster.title;
-            img.addEventListener('dragstart', dragStart);
-            img.addEventListener('dragend', dragEnd);
-            img.addEventListener('click', handlePosterClick);
-            content.appendChild(img);
-          });
-        }
-      });
-      
-      alert(`List "${name}" loaded successfully!`);
-    }
-    
-    // Download current list as image
-    function downloadList() {
-      const script = document.createElement('script');
-      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
-      script.onload = () => {
-        html2canvas(document.body, {
-          backgroundColor: '#0a0a0a',
-          scale: 2,
-          useCORS: true
-        }).then(canvas => {
-          const link = document.createElement('a');
-          link.download = 'my-movie-tierlist.png';
-          link.href = canvas.toDataURL('image/png');
-          link.click();
-        });
-      };
-      document.head.appendChild(script);
-    }
-    
-    // Reset all posters to unranked area
-    function resetAll() {
-      if (confirm("Are you sure you want to reset everything?")) {
-        const allPosters = document.querySelectorAll('.poster');
-        allPosters.forEach(poster => {
-          unrankedArea.appendChild(poster);
-        });
-      }
-    }
-    
-    // Handle file upload
-    function handleFileUpload(event) {
-      const files = event.target.files;
-      for (const file of files) {
-        if (!file.type.startsWith('image/')) continue;
-        
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = document.createElement('img');
-          img.src = e.target.result;
-          img.classList.add('poster');
-          img.draggable = !isMobile && document.getElementById('dragAndDropToggle').checked;
-          img.dataset.movieTitle = file.name;
-          
-          img.addEventListener('dragstart', dragStart);
-          img.addEventListener('dragend', dragEnd);
-          img.addEventListener('click', handlePosterClick);
-          
-          unrankedArea.appendChild(img);
-        };
-        reader.readAsDataURL(file);
-      }
-    }
-    
-    // Initialize event listeners
-    function init() {
-      // Set up event listeners
-      document.getElementById('movieInput').addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') searchMovie();
-      });
-      
-      document.getElementById('fileInput').addEventListener('change', handleFileUpload);
-      document.getElementById('downloadBtn').addEventListener('click', downloadList);
-      document.getElementById('resetBtn').addEventListener('click', resetAll);
-      document.getElementById('saveListBtn').addEventListener('click', saveCurrentList);
-      document.getElementById('shareBtn').addEventListener('click', () => {
-        navigator.share({
-          title: 'Movie Tier List',
-          text: 'Check out my movie tier list!',
-          url: window.location.href
-        }).catch(error => {
-          alert('Share failed: ' + error);
-        });
-      });
-      document.getElementById('settingsBtn').addEventListener('click', showSettingsModal);
-      document.getElementById('dragAndDropToggle').addEventListener('change', () => {
-        const isDragEnabled = document.getElementById('dragAndDropToggle').checked;
-        document.querySelectorAll('.poster').forEach(poster => {
-          poster.draggable = !isMobile && isDragEnabled;
-        });
-        localStorage.setItem('dragAndDropToggle', isDragEnabled);
-      });
-      
-      // Load saved dragAndDropToggle setting
-      const savedDragSetting = localStorage.getItem('dragAndDropToggle');
-      if (savedDragSetting !== null) {
-        document.getElementById('dragAndDropToggle').checked = savedDragSetting === 'true';
-        document.querySelectorAll('.poster').forEach(poster => {
-          poster.draggable = !isMobile && (savedDragSetting === 'true');
-        });
-      }
-    }
-    
-    // Start initialization
-    document.addEventListener('DOMContentLoaded', init);
-  </script>
-</body>
-</html>
+  <!-- שמירה מקומית -->
+  <div class="saved-lists">
+    <h3>📁 Saved Lists</h3>
+    <div id="savedListContainer"></div>
+    <input type="text" id="saveNameInput" placeholder="Give 
